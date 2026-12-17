@@ -86,7 +86,7 @@ def lum(hexc):
 def ratio(a, b):
     x, y = sorted((lum(a), lum(b)), reverse=True); return (x + 0.05) / (y + 0.05)
 dark = dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6});", css[css.index(":root {"):tokens_end]))
-PAIRS = [("text", "surface", 4.5), ("text-muted", "surface", 4.5), ("text-quiet", "surface", 4.5), ("accent", "surface", 4.5), ("text", "surface-raised", 4.5),
+PAIRS = [("text", "surface", 4.5), ("text-muted", "surface", 4.5), ("text-quiet", "surface", 4.5), ("accent", "surface", 4.5), ("text", "surface-raised", 4.5), ("text-muted", "surface-raised", 4.5), ("text-quiet", "surface-raised", 4.5), ("accent", "surface-raised", 4.5),
          ("button-text", "button-bg", 4.5), ("button-text", "button-bg-hover", 4.5), ("focus", "surface", 3.0), ("button-bg", "surface", 3.0)]
 report = []
 for theme, t in (("dark", dark),):
