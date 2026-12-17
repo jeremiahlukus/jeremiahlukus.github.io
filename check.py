@@ -76,7 +76,7 @@ titles = [p.title.strip() for p in pages.values()]
 if len(set(titles)) != len(titles): fail("titles", "two pages share a title")
 for f, p in pages.items():
     if not 30 <= len(p.desc or "") <= 200: fail(str(f.relative_to(SITE)), f"meta description is {len(p.desc or '')} characters; aim for a sentence or two")
-    if 'rel="canonical"' not in f.read_text(): fail(str(f.relative_to(SITE)), "no canonical link")
+    if 'rel="canonical"' not in f.read_text() and 'content="noindex"' not in f.read_text(): fail(str(f.relative_to(SITE)), "no canonical link")
 for loc in re.findall(r"<loc>https://jparrack.com(/[^<]*)</loc>", (SITE / "sitemap.xml").read_text()):
     if not (SITE / loc.lstrip("/") / "index.html").exists(): fail("sitemap.xml", f"lists a page that does not exist: {loc}")
 if "Sitemap:" not in (SITE / "robots.txt").read_text(): fail("robots.txt", "does not name the sitemap")
@@ -119,7 +119,7 @@ for theme, t in (("dark", dark), ("print", paper)):
 weight = {f.suffix or f.name: 0 for f in SITE.rglob("*") if f.is_file()}
 for f in SITE.rglob("*"):
     if f.is_file(): weight[f.suffix or f.name] += f.stat().st_size
-view = ("index.html", "styles.css", "fonts/InstrumentSerif-Regular.ttf", "fonts/IBMPlexSans-Regular.ttf", "fonts/IBMPlexSans-SemiBold.ttf", "jeremiah-parrack.webp", "shots/flowjitsu-peek.webp", "shots/pipefitter-peek.webp", "shots/crossword-peek.webp")
+view = ("index.html", "styles.css", "fonts/InstrumentSerif-Regular.ttf", "fonts/IBMPlexSans-Regular.ttf", "fonts/IBMPlexSans-SemiBold.ttf", "jeremiah-parrack-small.webp", "shots/flowjitsu-peek.webp", "shots/pipefitter-peek.webp", "shots/crossword-peek.webp")
 first_kb = sum((SITE / n).stat().st_size for n in view)
 print("contrast:"); print("\n".join(report))
 print(f"home page, first view: {first_kb / 1024:.0f} KB uncompressed in {len(view)} files (HTML, CSS, three fonts, the portrait, three thumbnails); scripts: one small inline block")
