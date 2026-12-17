@@ -1,33 +1,33 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <base href="/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Jeremiah Parrack — Lead Software Engineer, Flutter Developer, DevOps &amp; Cloud Architect">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Jeremiah Parrack">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Jeremiah Parrack — Lead Software Engineer</title>
-
-  <link rel="canonical" href="https://jparrack.com/">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Jeremiah Parrack — Lead Software Engineer">
-  <meta property="og:description" content="Jeremiah Parrack — Lead Software Engineer, Flutter developer, and creator of FlowJitsu, a BJJ training journal app.">
-  <meta property="og:url" content="https://jparrack.com/">
-  <meta property="og:image" content="https://jparrack.com/icons/Icon-512.png">
-  <meta name="twitter:card" content="summary">
-
-  <!-- Structured data: Jeremiah Parrack (entity hub) + FlowJitsu -->
-  <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremiah Parrack, Lead Software Engineer</title>
+<meta name="description" content="Jeremiah Parrack is a lead software engineer: SRE and DevOps at Manheim, Flutter apps on the App Store and Google Play, and open source in Ruby and Rust. Open to freelance work.">
+<link rel="canonical" href="https://jparrack.com/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14110E">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jeremiah Parrack, Lead Software Engineer">
+<meta property="og:description" content="Jeremiah Parrack is a lead software engineer: SRE and DevOps at Manheim, Flutter apps on the App Store and Google Play, and open source in Ruby and Rust. Open to freelance work.">
+<meta property="og:url" content="https://jparrack.com/">
+<meta property="og:image" content="https://jparrack.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/Icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script>
+  // The site used to be a Flutter app whose privacy page lived at /#/privacy.
+  // That address is on the app stores, so it still has to arrive.
+  if (location.hash === "#/privacy") location.replace("/privacy/");
+</script>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -64,106 +64,300 @@
     ]
   }
   </script>
-
-  <link rel="manifest" href="manifest.json">
-
-  <!-- CanvasKit is served from the CDN (see the build workflow); open the
-       connection now so it is warm by the time the bootstrap requests it. -->
-  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://www.gstatic.com">
-
-  <!-- Preload the first-load critical path. Without these the browser cannot
-       discover main.dart.js until flutter_bootstrap.js has downloaded and run,
-       and cannot discover the fonts until the engine has booted and fetched
-       FontManifest.json — measured at ~90ms and ~460ms of dead waterfall. -->
-  <link rel="preload" href="main.dart.js" as="script">
-  <link rel="preload" href="assets/FontManifest.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/InstrumentSerif-Regular.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/IBMPlexSans-Regular.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/IBMPlexMono-Regular.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/IBMPlexMono-Medium.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/IBMPlexSans-SemiBold.ttf" as="fetch" crossorigin>
-
-
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: #14110E;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-
-    #loading {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      opacity: 1;
-      transition: opacity 0.4s ease;
-    }
-
-    #loading.hide {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 0;
-      background: #E0A356;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 900;
-      color: #14110E;
-      letter-spacing: 0.5px;
-    }
-
-    .name {
-      color: white;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-
-    .spinner {
-      width: 24px;
-      height: 24px;
-      border: 2px solid #2E2823;
-      border-top-color: #E0A356;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-  </style>
 </head>
 <body>
-  <div id="loading">
-    <div class="logo">JP</div>
-    <div class="name">Jeremiah Parrack</div>
-    <div class="spinner"></div>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">Jeremiah Parrack</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a class="resume" href="https://docs.google.com/document/d/104vzbtyoHl3syc6PHHk4KlmcbtloF76mo7jhL-HDcio/edit">Résumé</a></li>
+      </ul>
+    </nav>
   </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <div>
+        <p class="role">Lead software engineer</p>
+        <h1 id="name">Jeremiah Parrack</h1>
+        <p class="lede">Over a decade building production systems and the infrastructure they run on.</p>
+        <p class="actions">
+          <a class="button primary" href="#work">See selected work</a>
+          <a class="button" href="mailto:jeremiahlukus1@gmail.com">Email me</a>
+        </p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Lead Software Engineer</dd></div>
+        <div><dt>Company</dt><dd>Manheim / Cox Automotive</dd></div>
+        <div><dt>Focus</dt><dd>SRE, DevOps, platform</dd></div>
+        <div><dt>Builds with</dt><dd>Flutter, Ruby, Rust, AWS</dd></div>
+        <div><dt>Shipped on</dt><dd>App Store, Google Play</dd></div>
+        <div class="status"><dt>Status</dt><dd>Open to freelance work</dd></div>
+      </dl>
+    </div>
+  </section>
 
-  <script>
-    // Hide loading screen once Flutter renders its first frame
-    window.addEventListener('flutter-first-frame', function() {
-      var el = document.getElementById('loading');
-      if (el) {
-        el.classList.add('hide');
-        setTimeout(function() { el.remove(); }, 500);
-      }
-    });
-  </script>
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Things I have shipped and contributed to.</h2>
+      <ul class="work">
+      <li>
+        <div>
+          <h3>FlowJitsu</h3>
+          <p class="role">Author</p>
+          <p class="meta">Flutter, Firebase, 1,000+ users</p>
+        </div>
+        <div>
+          <p class="blurb">Jiu-jitsu training tracker. Session logging, practice plans, technique libraries, and belt progression, with an offline-first local database that syncs to the cloud. On iOS and Android.</p>
+          <ul class="links">
+            <li><a href="https://apps.apple.com/us/app/flowjitsu/id6757253111" aria-label="FlowJitsu on the App Store">App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.jparrack.flowjitsu" aria-label="FlowJitsu on Google Play">Google Play</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Joyful Noise Tabs</h3>
+          <p class="role">Author</p>
+          <p class="meta">Flutter, Firebase, 600+ users</p>
+        </div>
+        <div>
+          <p class="blurb">Guitar tab and chord library for worship musicians, with a catalog of more than 6,000 songs, favorites, and offline access.</p>
+          <ul class="links">
+            <li><a href="https://apps.apple.com/us/app/joyful-noise-tabs/id6443610160" aria-label="Joyful Noise Tabs on the App Store">App Store</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Pneuma Stream</h3>
+          <p class="role">Author</p>
+          <p class="meta">Flutter, iOS</p>
+        </div>
+        <div>
+          <p class="blurb">A curated library of books with AI-narrated audio that underlines each sentence as it is spoken and autoscrolls as you listen.</p>
+          <ul class="links">
+            <li><a href="https://apps.apple.com/us/developer/jeremiah-parrack/id1376363500" aria-label="Pneuma Stream: developer page on the App Store">App Store</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Smart Sprout</h3>
+          <p class="role">Author</p>
+          <p class="meta">Flutter, education, iOS</p>
+        </div>
+        <div>
+          <p class="blurb">AI-powered learning companion that builds personalized learning paths and adapts the material as you progress.</p>
+          <ul class="links">
+            <li><a href="https://apps.apple.com/us/app/smart-sprout/id6739066848" aria-label="Smart Sprout on the App Store">App Store</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>DoubleShot</h3>
+          <p class="role">Author</p>
+          <p class="meta">Swift, macOS, notarized</p>
+        </div>
+        <div>
+          <p class="blurb">macOS menu bar app that tracks what Claude Code is costing you and holds the Mac awake while a long run is in progress. Signed, notarized, and shipped as a DMG.</p>
+          <ul class="links">
+            <li><a href="https://github.com/jeremiahlukus/doubleshot/releases" aria-label="Download DoubleShot">Download</a></li>
+            <li><a href="https://github.com/jeremiahlukus/doubleshot" aria-label="DoubleShot on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Acuity PPM</h3>
+          <p class="role other">DevOps</p>
+          <p class="meta">Client engagement, AWS</p>
+        </div>
+        <div>
+          <p class="blurb">Ongoing DevOps and infrastructure work for a project portfolio management platform.</p>
+          <ul class="links">
+            <li><a href="https://acuityppm.com/" aria-label="acuityppm.com">acuityppm.com</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Lamby</h3>
+          <p class="role other">Contributor</p>
+          <p class="meta">Ruby, 625 stars</p>
+        </div>
+        <div>
+          <p class="blurb">Runs Rails applications on AWS Lambda by bridging Rack and the Lambda event payload.</p>
+          <ul class="links">
+            <li><a href="https://github.com/rails-lambda/lamby" aria-label="Lamby on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Crypteia</h3>
+          <p class="role other">Contributor</p>
+          <p class="meta">Rust, 77 stars</p>
+        </div>
+        <div>
+          <p class="blurb">Rust Lambda extension that preloads secure environment variables from SSM into any runtime or container.</p>
+          <ul class="links">
+            <li><a href="https://github.com/rails-lambda/crypteia" aria-label="Crypteia on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Lambdakiq</h3>
+          <p class="role other">Contributor</p>
+          <p class="meta">Ruby, 198 stars</p>
+        </div>
+        <div>
+          <p class="blurb">ActiveJob backend that runs Rails jobs on SQS and Lambda. Modernized CI, added a release workflow, and moved the gem to Ruby 3.4.</p>
+          <ul class="links">
+            <li><a href="https://github.com/rails-lambda/lambdakiq" aria-label="Lambdakiq on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>speckit-skills</h3>
+          <p class="role">Author</p>
+          <p class="meta">Claude Code plugin, 6 skills</p>
+        </div>
+        <div>
+          <p class="blurb">Spec-driven development plugin for Claude Code: the spec-kit loop across seven stack profiles, with a checker that resolves every requirement to the test that proves it.</p>
+          <ul class="links">
+            <li><a href="https://github.com/jeremiahlukus/speckit-skills" aria-label="speckit-skills on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>authorize_net_plugin</h3>
+          <p class="role">Author</p>
+          <p class="meta">Dart, pub.dev package</p>
+        </div>
+        <div>
+          <p class="blurb">Flutter plugin wrapping the native Android and iOS Authorize.Net payment SDKs behind a single Dart API. Ten releases and counting.</p>
+          <ul class="links">
+            <li><a href="https://pub.dev/packages/authorize_net_plugin" aria-label="authorize_net_plugin on pub.dev">pub.dev</a></li>
+            <li><a href="https://github.com/jeremiahlukus/authorize_net_plugin" aria-label="authorize_net_plugin on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>flutter_template</h3>
+          <p class="role">Author</p>
+          <p class="meta">Dart, 27 stars</p>
+        </div>
+        <div>
+          <p class="blurb">Production Flutter starter: Riverpod state management, authentication flow, structured logging, and a test harness.</p>
+          <ul class="links">
+            <li><a href="https://github.com/jeremiahlukus/flutter_template" aria-label="flutter_template on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+      </li>
+      </ul>
+    </div>
+  </section>
 
-  <script src="flutter_bootstrap.js" async></script>
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">The full picture.</h2>
+      <div class="prose">
+        <p>I&#x27;m a lead software engineer with over a decade of experience building production systems. At Manheim I lead SRE and DevOps work across onshore and offshore teams.</p>
+        <p>I contribute to open source across Ruby, Rust, and Flutter, including Lamby, the Rails-on-Lambda integration, and Crypteia, a Rust Lambda extension for preloading secure environment variables. I maintain my own projects alongside that, and work heavily with AWS CDK and SAM in production.</p>
+        <p>Outside of that I ship my own apps to the App Store and Google Play, and take on freelance development and consulting work. Right now that is ongoing DevOps and infrastructure support for Acuity PPM.</p>
+      </div>
+      <div class="services">
+        <h3>What I do</h3>
+        <ul>
+          <li>Mobile app development, end to end</li>
+          <li>Web application development</li>
+          <li>Infrastructure and DevOps</li>
+          <li>System architecture design</li>
+          <li>AWS cost optimization</li>
+          <li>Technical consulting</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <h2 id="stack-title">Tools I reach for.</h2>
+      <div class="stack-grid">
+        <div>
+          <h3>Mobile and desktop</h3>
+          <ul>
+            <li>Flutter</li>
+            <li>Dart</li>
+            <li>Swift</li>
+            <li>iOS</li>
+            <li>Android</li>
+            <li>macOS</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Backend</h3>
+          <ul>
+            <li>Ruby on Rails</li>
+            <li>Node.js</li>
+            <li>TypeScript</li>
+            <li>REST APIs</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cloud and DevOps</h3>
+          <ul>
+            <li>AWS</li>
+            <li>CDK</li>
+            <li>SAM</li>
+            <li>Docker</li>
+            <li>Terraform</li>
+            <li>CI/CD</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data</h3>
+          <ul>
+            <li>Firebase</li>
+            <li>PostgreSQL</li>
+            <li>Redis</li>
+            <li>SQLite</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Let's build something.</h2>
+      <p>Available for freelance projects, consulting, and full-time roles. The fastest way to reach me is email.</p>
+      <p><a class="email" href="mailto:jeremiahlukus1@gmail.com">jeremiahlukus1@gmail.com</a></p>
+      <ul class="links">
+        <li><a href="https://github.com/jeremiahlukus/">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jeremiahlukus/">LinkedIn</a></li>
+        <li><a href="https://docs.google.com/document/d/104vzbtyoHl3syc6PHHk4KlmcbtloF76mo7jhL-HDcio/edit">Résumé</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Jeremiah Parrack</p>
+    <p><a href="/privacy/">Privacy policy</a></p>
+  </div>
+</footer>
 </body>
 </html>
