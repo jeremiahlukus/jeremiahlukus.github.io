@@ -5,7 +5,7 @@ Run: python3 check.py   (exit 1 if anything fails). The deploy workflow runs it 
 What it proves: structure (one h1, heading order, landmarks, lang, title, description), every
 link and asset resolves, images have alt and dimensions, nothing loads from another host, the
 CSS takes every colour, size and duration from the token block, and every text colour meets its
-contrast ratio on every surface in both themes. What it does not prove: how the page looks.
+contrast ratio on every surface. What it does not prove: how the page looks.
 """
 import pathlib, re, sys
 from html.parser import HTMLParser
@@ -85,12 +85,11 @@ def lum(hexc):
     return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
 def ratio(a, b):
     x, y = sorted((lum(a), lum(b)), reverse=True); return (x + 0.05) / (y + 0.05)
-dark = dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6});", css[css.index(":root {"):css.index("@media (prefers-color-scheme: light)")]))
-light = {**dark, **dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6});", css[css.index("@media (prefers-color-scheme: light)"):tokens_end]))}
+dark = dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6});", css[css.index(":root {"):tokens_end]))
 PAIRS = [("text", "surface", 4.5), ("text-muted", "surface", 4.5), ("text-quiet", "surface", 4.5), ("accent", "surface", 4.5), ("text", "surface-raised", 4.5),
          ("button-text", "button-bg", 4.5), ("button-text", "button-bg-hover", 4.5), ("focus", "surface", 3.0), ("button-bg", "surface", 3.0)]
 report = []
-for theme, t in (("dark", dark), ("light", light)):
+for theme, t in (("dark", dark),):
     for fg, bg, need in PAIRS:
         r = ratio(t[fg], t[bg]); report.append(f"  {theme:5} {fg:12} on {bg:16} {r:5.2f}:1 (needs {need})")
         if r < need: fail(f"contrast, {theme}", f"--{fg} on --{bg} is {r:.2f}:1, needs {need}:1")
@@ -100,7 +99,7 @@ for f in SITE.rglob("*"):
     if f.is_file(): weight[f.suffix or f.name] += f.stat().st_size
 first = sum((SITE / n).stat().st_size for n in ("index.html", "styles.css", "fonts/InstrumentSerif-Regular.ttf", "fonts/IBMPlexSans-Regular.ttf", "fonts/IBMPlexSans-SemiBold.ttf"))
 print("contrast:"); print("\n".join(report))
-print(f"home page, first view: {first / 1024:.0f} KB uncompressed in 5 files (HTML, CSS, three fonts); scripts: none but an 3-line redirect")
+print(f"home page, first view: {first / 1024:.0f} KB uncompressed in 5 files (HTML, CSS, three fonts); scripts: none but a 3-line redirect")
 print(f"pages checked: {len(pages)}")
 if problems:
     print("\nFAILED:"); print("\n".join("  " + p for p in problems)); sys.exit(1)

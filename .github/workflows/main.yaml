@@ -1,8 +1,10 @@
 name: Gh-Pages
 
+# The site is plain HTML and CSS in site/: there is nothing to build. Every push
+# is checked (structure, links, tokens, contrast); a push to master that passes
+# is published to jparrack.com.
 on:
   push:
-    branches: [ master ]
 
 jobs:
   build:
@@ -10,16 +12,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-      - name: Install Dependencies
-        run: flutter packages get
-      - name: Build
-        run: flutter build web --release --web-resources-cdn
-      - name: Remove canvaskit (served from CDN)
-        run: rm -rf build/web/canvaskit
+      - name: Check the site
+        run: python3 check.py
       - name: Deploy
+        if: github.ref == 'refs/heads/master'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/web
+          publish_dir: ./site
           cname: jparrack.com

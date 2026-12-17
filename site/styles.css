@@ -6,9 +6,9 @@
 @font-face { font-family: "IBM Plex Sans"; src: url("/fonts/IBMPlexSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 
 :root {
-  color-scheme: dark light;
-
-  /* Warm dark: the site's own look. One accent (amber), a tinted neutral ramp. */
+  /* Warm dark is the site's look for everyone, by decision: it does not switch
+     with the visitor's system. One accent (amber), a tinted neutral ramp. */
+  color-scheme: dark;
   --surface: #14110E;
   --surface-raised: #1C1815;
   --border: #2E2823;
@@ -28,6 +28,7 @@
   --text-body: 1.0625rem;
   --text-lead: 1.25rem;
   --text-title: 1.75rem;
+  --text-email: clamp(1.0625rem, 0.5rem + 3.4vw, 1.75rem);
   --text-section: clamp(2rem, 1.4rem + 2.6vw, 3rem);
   --text-display: clamp(3.5rem, 2rem + 8vw, 6.5rem);
   --leading-body: 1.65;
@@ -57,24 +58,6 @@
 
   --dur: 150ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    /* Warm paper. The amber is too light to read as text here, so the accent
-       and the button move to a deep ochre. */
-    --surface: #F7F3EC;
-    --surface-raised: #FFFDF9;
-    --border: #DDD4C7;
-    --text: #1E1915;
-    --text-muted: #554D44;
-    --text-quiet: #6A6157;
-    --accent: #8A5512;
-    --button-bg: #8A5512;
-    --button-text: #FFFDF9;
-    --button-bg-hover: #6F440E;
-    --focus: #8A5512;
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -161,7 +144,7 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: 18ch;
 
 /* Contact */
 .contact p { max-inline-size: 44ch; }
-.contact .email { display: inline-flex; align-items: center; min-block-size: var(--target); margin-block-start: var(--space-8); font-size: var(--text-title); font-weight: var(--weight-strong); text-decoration-color: var(--accent); }
+.contact .email { display: inline-block; padding-block: var(--space-2); margin-block-start: var(--space-6); font-size: var(--text-email); font-weight: var(--weight-strong); text-decoration-color: var(--accent); overflow-wrap: anywhere; }
 .contact .links { margin-block-start: var(--space-6); }
 
 /* Footer */
