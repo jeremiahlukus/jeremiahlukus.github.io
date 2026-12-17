@@ -5,7 +5,7 @@ Run: python3 check.py   (exit 1 if anything fails). The deploy workflow runs it 
 What it proves: structure (one h1, heading order, landmarks, lang, title, description), every
 link and asset resolves, images have alt and dimensions, nothing loads from another host, the
 CSS takes every colour, size and duration from the token block, and every text colour meets its
-contrast ratio on every surface. What it does not prove: how the page looks.
+contrast ratio on every surface, on screen and in print. What it does not prove: how the page looks.
 """
 import pathlib, re, sys
 from html.parser import HTMLParser
@@ -66,18 +66,37 @@ for f, p in pages.items():
         if not target.exists(): fail(name, f"broken link: {ref}")
         elif frag and target.suffix == ".html" and frag not in pages[target].ids: fail(name, f"no such anchor: {ref}")
 
+# Search: structured data parses and names only pages that exist; the sitemap lists real pages; titles are distinct.
+import json
+for f, p in pages.items():
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', f.read_text(), re.S):
+        try: json.loads(block)
+        except ValueError as err: fail(str(f.relative_to(SITE)), f"structured data does not parse: {err}")
+titles = [p.title.strip() for p in pages.values()]
+if len(set(titles)) != len(titles): fail("titles", "two pages share a title")
+for f, p in pages.items():
+    if not 30 <= len(p.desc or "") <= 200: fail(str(f.relative_to(SITE)), f"meta description is {len(p.desc or '')} characters; aim for a sentence or two")
+    if 'rel="canonical"' not in f.read_text(): fail(str(f.relative_to(SITE)), "no canonical link")
+for loc in re.findall(r"<loc>https://jparrack.com(/[^<]*)</loc>", (SITE / "sitemap.xml").read_text()):
+    if not (SITE / loc.lstrip("/") / "index.html").exists(): fail("sitemap.xml", f"lists a page that does not exist: {loc}")
+if "Sitemap:" not in (SITE / "robots.txt").read_text(): fail("robots.txt", "does not name the sitemap")
+
 css = (SITE / "styles.css").read_text()
-root = css[css.index(":root {"):]; tokens_end = css.index("*, *::before")
-rest = re.sub(r"@media print \{.*", "", css[tokens_end:], flags=re.S)       # print may name black and white
-rest = re.sub(r"/\*.*?\*/", "", rest, flags=re.S)
-for bad, why in ((r"#[0-9a-fA-F]{3,8}\b", "a colour"), (r"\b\d*\.?\d+(px|rem|em|ms|s)\b", "a size or duration"), (r"transition:\s*all", "transition: all"), (r"\b100v[hw]\b", "100vh or 100vw")):
+# Literal values are allowed in the token blocks (:root { ... }, also the one inside
+# @media print) and in @font-face; everywhere else every value is a var().
+blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))               # keep line numbers
+rest = re.sub(r"/\*.*?\*/", blank, css, flags=re.S)
+rest = re.sub(r":root\s*\{.*?\n\s*\}", blank, rest, flags=re.S)
+rest = re.sub(r"@font-face\s*\{.*?\}", blank, rest, flags=re.S)
+for bad, why in ((r"#[0-9a-fA-F]{3,8}\b", "a colour"), (r"\b\d*\.?\d+(px|rem|em|ch|vw|vh|ms|s)\b", "a size or duration"), (r"transition:\s*all", "transition: all"), (r"\b100v[hw]\b", "100vh or 100vw")):
     for m in re.finditer(bad, rest):
-        line = rest[:m.start()].count("\n") + css[:tokens_end].count("\n") + 1
+        line = rest[:m.start()].count("\n") + 1
         text = rest[rest.rfind("\n", 0, m.start()) + 1:rest.find("\n", m.start())]
-        if why == "a size or duration" and re.search(r"minmax\(|line-height: 1\.2|ch\b|@media \(min-width", text) and m.group(1) in ("rem", "em"): continue
+        if text.lstrip().startswith("@media"): continue                # a media query cannot read a token
         fail(f"styles.css:{line}", f"{why} written out, not a token: {m.group(0)}")
 if "outline: none" in css or "outline:none" in css: fail("styles.css", "outline removed")
 if "prefers-reduced-motion" not in css and "transition" in css: fail("styles.css", "motion without a reduced-motion rule")
+if "@media print" not in css: fail("styles.css", "no print styles")
 
 def lum(hexc):
     h = hexc.lstrip("#"); rgb = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
@@ -85,21 +104,25 @@ def lum(hexc):
     return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
 def ratio(a, b):
     x, y = sorted((lum(a), lum(b)), reverse=True); return (x + 0.05) / (y + 0.05)
-dark = dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6});", css[css.index(":root {"):tokens_end]))
-PAIRS = [("text", "surface", 4.5), ("text-muted", "surface", 4.5), ("text-quiet", "surface", 4.5), ("accent", "surface", 4.5), ("text", "surface-raised", 4.5), ("text-muted", "surface-raised", 4.5), ("text-quiet", "surface-raised", 4.5), ("accent", "surface-raised", 4.5),
+first = css[css.index(":root {"):css.index("}", css.index(":root {"))]
+dark = dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6});", first))
+paper = {**dark, **dict(re.findall(r"--([a-z-]+):\s*(#[0-9A-Fa-f]{6});", css[css.index("@media print"):css.index("*, *::before")]))}
+PAIRS = [("text", "surface", 4.5), ("text-muted", "surface", 4.5), ("text-quiet", "surface", 4.5), ("accent", "surface", 4.5), ("text", "surface-raised", 4.5), ("text-muted", "surface-raised", 4.5), ("text-quiet", "surface-raised", 4.5), ("accent", "surface-raised", 4.5), ("text-visited", "surface", 4.5), ("text-visited", "surface-raised", 4.5), ("button-text", "button-bg-active", 4.5),
          ("button-text", "button-bg", 4.5), ("button-text", "button-bg-hover", 4.5), ("focus", "surface", 3.0), ("button-bg", "surface", 3.0)]
 report = []
-for theme, t in (("dark", dark),):
-    for fg, bg, need in PAIRS:
+PRINT = [("text", "surface", 4.5), ("text-muted", "surface", 4.5), ("text-quiet", "surface", 4.5), ("accent", "surface", 4.5), ("text-visited", "surface", 4.5)]
+for theme, t in (("dark", dark), ("print", paper)):
+    for fg, bg, need in (PAIRS if theme == "dark" else PRINT):
         r = ratio(t[fg], t[bg]); report.append(f"  {theme:5} {fg:12} on {bg:16} {r:5.2f}:1 (needs {need})")
         if r < need: fail(f"contrast, {theme}", f"--{fg} on --{bg} is {r:.2f}:1, needs {need}:1")
 
 weight = {f.suffix or f.name: 0 for f in SITE.rglob("*") if f.is_file()}
 for f in SITE.rglob("*"):
     if f.is_file(): weight[f.suffix or f.name] += f.stat().st_size
-first = sum((SITE / n).stat().st_size for n in ("index.html", "styles.css", "fonts/InstrumentSerif-Regular.ttf", "fonts/IBMPlexSans-Regular.ttf", "fonts/IBMPlexSans-SemiBold.ttf"))
+view = ("index.html", "styles.css", "fonts/InstrumentSerif-Regular.ttf", "fonts/IBMPlexSans-Regular.ttf", "fonts/IBMPlexSans-SemiBold.ttf", "jeremiah-parrack.webp", "shots/flowjitsu-peek.webp", "shots/pipefitter-peek.webp", "shots/crossword-peek.webp")
+first_kb = sum((SITE / n).stat().st_size for n in view)
 print("contrast:"); print("\n".join(report))
-print(f"home page, first view: {first / 1024:.0f} KB uncompressed in 5 files (HTML, CSS, three fonts); scripts: none but a 3-line redirect")
+print(f"home page, first view: {first_kb / 1024:.0f} KB uncompressed in {len(view)} files (HTML, CSS, three fonts, the portrait, three thumbnails); scripts: one small inline block")
 print(f"pages checked: {len(pages)}")
 if problems:
     print("\nFAILED:"); print("\n".join("  " + p for p in problems)); sys.exit(1)

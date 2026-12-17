@@ -21,6 +21,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -32,27 +33,38 @@
       <ul>
         <li><a href="/#work">Work</a></li>
         <li><a href="/#about">About</a></li>
-        <li><a href="/#contact">Contact</a></li>
-        <li><a class="resume" href="https://docs.google.com/document/d/104vzbtyoHl3syc6PHHk4KlmcbtloF76mo7jhL-HDcio/preview">Résumé</a></li>
+        <li><a class="hire" href="mailto:jeremiahlukus1@gmail.com?subject=Project%20enquiry">Email me</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main id="main" class="reading">
   <div class="wrap">
-    <a class="back" href="/">Back to jparrack.com</a>
+    <a class="back" href="/">Back to the home page</a>
     <h1>Privacy policy</h1>
     <p class="about-doc">FlowJitsu (com.jparrack.flowjitsu), by Jeremiah Parrack</p>
-<section>
-<h2>Overview</h2>
+    <nav class="contents" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#app-and-developer-identification">App and developer identification</a></li>
+        <li><a href="#what-we-collect-and-why">What we collect and why</a></li>
+        <li><a href="#when-we-access-or-disclose-your-information">When we access or disclose your information</a></li>
+        <li><a href="#your-rights-with-respect-to-your-information">Your rights with respect to your information</a></li>
+        <li><a href="#how-we-secure-your-data">How we secure your data</a></li>
+        <li><a href="#deleting-your-account-and-your-data">Deleting your account and your data</a></li>
+        <li><a href="#data-retention">Data retention</a></li>
+        <li><a href="#location-of-site-and-data">Location of site and data</a></li>
+        <li><a href="#changes-and-questions">Changes and questions</a></li>
+      </ol>
+    </nav>
+<h2 id="overview">Overview</h2>
 <p>Last updated: August 20, 2026</p>
 <p>This Privacy Policy is published by <strong>Jeremiah Parrack</strong>, an individual sole proprietor (the "Developer", "we", "us", or "our"), and it covers the mobile application <strong>FlowJitsu</strong> (Google Play package name: <strong>com.jparrack.flowjitsu</strong>), distributed on the Google Play Store and the Apple App Store by the developer <strong>Jeremiah Parrack</strong>.</p>
 <p>The privacy of your data—and it is your data, not ours!—is a big deal to us. In this policy, we lay out: what data we collect and why; how your data is handled; and your rights with respect to your data. We promise we never sell your data: never have, never will.</p>
 <p>This policy applies to <strong>FlowJitsu</strong> and to all other products, services, and applications built and maintained by <strong>Jeremiah Parrack</strong>.</p>
-</section>
 
-<section>
-<h2>App and Developer Identification</h2>
+<h2 id="app-and-developer-identification">App and developer identification</h2>
 <ul>
   <li><strong>App name:</strong> FlowJitsu</li>
   <li><strong>Google Play package name (application ID):</strong> com.jparrack.flowjitsu</li>
@@ -64,41 +76,38 @@
   <li><strong>Country of operation:</strong> United States</li>
 </ul>
 <p>This is the official privacy policy for the FlowJitsu app. It is the policy linked from the FlowJitsu Google Play store listing and its Google Play Data safety section, and from the FlowJitsu Apple App Store listing and its App Privacy details.</p>
-</section>
 
-<section>
-<h2>What We Collect and Why</h2>
+<h2 id="what-we-collect-and-why">What we collect and why</h2>
 <p>Our guiding principle is to collect only what we need. Here's what that means in practice:</p>
-</section>
 
-<h3>Identity and Access</h3>
+<h3 id="identity-and-access">Identity and access</h3>
 <p>FlowJitsu uses Google Firebase Authentication to sign you in. You can create an account with an email address and password, or sign in with Google. When you do, we receive and store your email address, a unique account identifier, and — if you sign in with Google — the display name and profile photo associated with that Google account. We use this to sign you in, keep your training data attached to your account, and sync it across your devices.</p>
 <p>We'll never sell your personal information to third parties, and we won't use your name in marketing statements without your permission.</p>
 
-<h3>Payment and Financial Information</h3>
+<h3 id="payment-and-financial-information">Payment and financial information</h3>
 <p>FlowJitsu does not accept payments. We do not sell subscriptions or in-app purchases through the app, and we never collect, process, or store payment card numbers, bank account details, billing addresses, or any other financial information.</p>
 
-<h3>Training Content You Create</h3>
+<h3 id="training-content-you-create">Training content you create</h3>
 <p>FlowJitsu exists to log your jiu-jitsu training, so most of the data in the app is content you enter yourself: session logs and dates, techniques, notes, practice plans, instructional libraries, belt and stripe progress, and any photos or videos you choose to attach to a session.</p>
 <p>This content is stored locally on your device and, when you are signed in, synced to your account in Google Cloud Firestore. Photos and videos you attach are uploaded to Google Firebase Storage. Your training content is private to your account — we do not publish it, share it with other users, or sell it.</p>
 
-<h3>AI-Assisted Features</h3>
+<h3 id="ai-assisted-features">AI-assisted features</h3>
 <p>FlowJitsu includes optional AI features, such as identifying a technique from a description you type and looking up the curriculum or contents of a published instructional.</p>
 <p>When you use one of these features, the text of that specific request — for example, the technique description or instructional title you entered — is sent to third-party AI providers to generate a response. We currently use <strong>OpenAI</strong> (api.openai.com) and <strong>Perplexity</strong> (api.perplexity.ai) for this purpose. We send only the text needed to answer the request. We do not send your account email, your full training history, or your photos and videos to these providers. If you do not use the AI features, no data is sent to them.</p>
 <p>Your use of these features is subject to the privacy policies of those providers in addition to this one.</p>
 
-<h3>App Usage and Device Information</h3>
+<h3 id="app-usage-and-device-information">App usage and device information</h3>
 <p>We use Google Firebase Analytics to understand how the app is used so we can fix problems and decide what to improve. This collects information such as your device model and operating system version, app version, language and general region, crash and error diagnostics, in-app events (for example, which screens are opened), and a mobile advertising identifier.</p>
 <p>We use this only for analytics and stability. We do not serve third-party advertising in FlowJitsu and we do not use this data to build advertising profiles or sell it to data brokers. You can reset or limit the advertising identifier in your device settings (on Android: Settings › Privacy › Ads).</p>
 
-<h3>Local Storage and Cookies</h3>
+<h3 id="local-storage-and-cookies">Local storage and cookies</h3>
 <p>On your device, FlowJitsu stores your training database and your preferences locally so the app works offline and remembers your settings. Clearing the app's storage or uninstalling the app removes this local copy.</p>
 <p>On our website, we use first-party storage and cookies to remember basic preferences. A cookie is a small piece of text stored by your browser. You can accept or block cookies in your browser settings, though some parts of the site may not work correctly if you block them.</p>
 
-<h3>Voluntary Correspondence</h3>
+<h3 id="voluntary-correspondence">Voluntary correspondence</h3>
 <p>When you email us with a question or to ask for help, we keep that correspondence, including your email address, so that we have a history of past correspondence to reference if you reach out in the future.</p>
 
-<h3>Device Permissions We Request</h3>
+<h3 id="device-permissions-we-request">Device permissions we request</h3>
 <p>FlowJitsu asks for your consent before using privacy-sensitive features of your device. Every one of these is optional — the app works without them, though the related feature will be unavailable. We request only:</p>
 <ul>
   <li><strong>Camera</strong> — to take photos and videos of your training sessions from inside the app.</li>
@@ -108,8 +117,7 @@
 </ul>
 <p>Photos, videos, and audio captured through these permissions are used only for the training entries you attach them to. FlowJitsu does not request access to your contacts, your calendar, your location, your call logs, your SMS messages, or your microphone outside of video recording.</p>
 
-<section>
-<h2>When We Access or Disclose Your Information</h2>
+<h2 id="when-we-access-or-disclose-your-information">When we access or disclose your information</h2>
 <p><strong>To provide products or services you've requested.</strong> We use the following third-party subprocessors to run FlowJitsu:</p>
 <ul>
   <li><strong>Google (Firebase)</strong> — Firebase Authentication for sign-in, Cloud Firestore for your training data, Firebase Storage for photos and videos, and Firebase Analytics for usage and stability reporting.</li>
@@ -120,10 +128,8 @@
 <p><strong>To help you troubleshoot or squash a software bug, with your permission.</strong> If at any point we need to access your content to help you with a support case, we will ask for your consent before proceeding.</p>
 <p><strong>Aggregated and de-identified data.</strong> We may aggregate and/or de-identify information collected through the services. We may use de-identified or aggregated data for any purpose, including marketing or analytics.</p>
 <p><strong>When required under applicable law.</strong> We are required to comply with valid legal processes such as warrants, court orders, or subpoenas that require us to disclose data.</p>
-</section>
 
-<section>
-<h2>Your Rights With Respect to Your Information</h2>
+<h2 id="your-rights-with-respect-to-your-information">Your rights with respect to your information</h2>
 <p>We strive to apply the same data rights to all customers, regardless of their location. Some of these rights include:</p>
 <ul>
   <li><strong>Right to Know.</strong> You have the right to know what personal information is collected, used, shared or sold.</li>
@@ -136,39 +142,28 @@
   <li><strong>Right to Portability.</strong> You have the right to receive the personal information we have about you and the right to transmit it to another party.</li>
   <li><strong>Right to Non-Discrimination.</strong> We do not and will not charge you a different amount to use our products, offer you different discounts, or give you a lower level of customer service because you have exercised your data privacy rights.</li>
 </ul>
-</section>
 
-<section>
-<h2>How We Secure Your Data</h2>
+<h2 id="how-we-secure-your-data">How we secure your data</h2>
 <p>All data is encrypted in transit via SSL/TLS between your device and our service providers, and is encrypted at rest by Google Cloud Platform, which hosts our Firebase services. Access to your training content is restricted to your authenticated account through Firebase security rules.</p>
-</section>
 
-<section>
-<h2>Deleting Your Account and Your Data</h2>
+<h2 id="deleting-your-account-and-your-data">Deleting your account and your data</h2>
 <p>You can delete your FlowJitsu account and its associated data at any time, in either of two ways:</p>
 <ul>
   <li><strong>In the app.</strong> Open your profile screen and choose <strong>Delete Account</strong>. This erases the training data stored on your device and permanently deletes your sign-in account, after which you can no longer access it.</li>
   <li><strong>By email.</strong> Write to us at <strong><a href="mailto:jeremiahlukus1@gmail.com">jeremiahlukus1@gmail.com</a></strong> from the address associated with your account and ask us to delete your account and data. We will confirm and complete the request within 30 days.</li>
 </ul>
 <p>A full deletion removes your account record, your training logs and notes, and the photos and videos you uploaded. Deletion from routine backups completes within 30 days, except where we are required to retain something to comply with a legal obligation. Data stored only locally on your device is also removed if you clear the app's storage or uninstall the app.</p>
-</section>
 
-<section>
-<h2>Data Retention</h2>
+<h2 id="data-retention">Data retention</h2>
 <p>We keep your information for the time necessary for the purposes for which it is processed. The length of time for which we retain information depends on the purposes for which we collected and use it and your choices, after which time we may delete and/or aggregate it. We may also retain and use this information as necessary to comply with our legal obligations, resolve disputes, and enforce our agreements.</p>
-</section>
 
-<section>
-<h2>Location of Site and Data</h2>
+<h2 id="location-of-site-and-data">Location of site and data</h2>
 <p>Our products and other web properties are operated in the United States. If you are located in the European Union, UK, or elsewhere outside of the United States, please be aware that any information you provide to us will be transferred to and stored in the United States. By using our websites or Services and/or providing us with your personal information, you consent to this transfer.</p>
-</section>
 
-<section>
-<h2>Changes and Questions</h2>
+<h2 id="changes-and-questions">Changes and questions</h2>
 <p>We may update this policy as needed to comply with relevant regulations and reflect any new practices. Whenever we make a significant change to our policies, we will refresh the date at the top of this page and take any other appropriate steps to notify users.</p>
 <p>Have any questions, comments, or concerns about this privacy policy, your data, or your rights with respect to your information? Please get in touch and we'll be happy to try to answer them:</p>
 <p><strong>Jeremiah Parrack</strong> — developer of <strong>FlowJitsu</strong> (com.jparrack.flowjitsu) Email: <strong><a href="mailto:jeremiahlukus1@gmail.com">jeremiahlukus1@gmail.com</a></strong></p>
-</section>
 
     <p><a class="button primary" href="mailto:jeremiahlukus1@gmail.com?subject=Privacy%20Policy%20Inquiry">Email a privacy question</a></p>
   </div>
