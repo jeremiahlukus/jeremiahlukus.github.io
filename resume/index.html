@@ -67,21 +67,21 @@
     <p class="about-job">The world's largest wholesale auto auction: 145 auction sites across North America, Europe, Asia and Australia.</p>
     <ul>
       <li><strong>Scale of ownership:</strong> more than 4,000 commits across 311 repositories in 26 GitHub organizations.</li>
-      <li><strong>Application security:</strong> led a security hardening pass on Manheim's mobile app and the API layer behind it: account-ownership checks on every route, each covered by a test; stricter session and sign-in handling; input validation on upstream calls; payload values, session ids and build secrets kept out of logs and app builds; and static analysis scanning added to the pipeline.</li>
+      <li><strong>Application security:</strong> led a security hardening pass on a customer-facing mobile app and its API: authorization tests on every route, session and sign-in handling, input validation, secret hygiene in logs and builds, and static analysis in CI.</li>
       <li><strong>Automated dependency patching:</strong> wrote Python tooling that scans a GitHub Enterprise organization for outdated AWS service versions (Elastic Beanstalk solution stacks, AWS Glue versions, Terraform releases), opens pull requests with the upgrade, flags severely outdated versions and posts to Slack on a schedule. For the mobile app and its API, weekly dependency updates arrive as one combined pull request per repository, checked against the OSV vulnerability database and smoke-tested on an iOS simulator and an Android emulator before a reviewer is asked.</li>
       <li><strong>CI standardization:</strong> migrated more than 100 repositories onto shared GitHub Actions runners and upgraded reusable Terraform workflows across the organization, retiring per-team Jenkins pipelines.</li>
       <li><strong>Data platform:</strong> built the Terraform and AWS Glue infrastructure behind DealShield's Assurance Protect Management System: ETL pipelines for fraud modeling, pending-reason analysis, problem-VIN detection and inventory, plus Snowflake production and lower environments.</li>
       <li><strong>Seller Tools:</strong> Terraform for the Seller Dashboard and API gateway infrastructure, plus sale-history and disclosure services.</li>
       <li><strong>Developer experience:</strong> wrote reusable pipeline templates for serverless apps, Angular modules and npm packages, cutting pipeline definitions from hundreds of lines to about twenty so teams could own their deploys.</li>
       <li><strong>Observability:</strong> logging, custom metrics and dashboards that cut hours off production debugging; alerting and secrets management standardized on AWS Parameter Store across teams.</li>
-      <li><strong>Governance and enablement:</strong> onboarded workloads to the internal service catalog, wrote Production Readiness Review documentation, ran recurring talks on Terraform, deployment ownership and the release process, and mentored engineers out of the apprenticeship program.</li>
+      <li><strong>Governance and enablement:</strong> onboarded workloads to the internal service catalog, wrote Production Readiness Review documentation, ran recurring talks on Terraform, deployment ownership and the release process, and mentored engineers coming from the apprenticeship program.</li>
     </ul>
 
     <div class="job">
       <h3>Founder, Lead Software Engineer <span class="org">Jeremiah Parrack LLC</span></h3>
       <p class="dates">February 2021 to present</p>
     </div>
-    <p class="about-job">Independent consultancy: client engineering, and my own apps, published as Night Shift Labs.</p>
+    <p class="about-job">Independent consultancy: client engineering, and my own apps, which also have a home at night-shift-labs.com.</p>
     <ul>
       <li><strong>Acuity PPM (ongoing):</strong> full-stack and platform engineering on a project portfolio management SaaS: a Rails API with a React and TypeScript front end on AWS Lambda. More than 215 commits: serverless deploy automation, a dedicated production environment per client and short-lived review environments; Lambda access to Postgres on RDS inside a VPC, Hasura, and SQS dead-letter queues with job retry; New Relic, Sentry, Lambda Insights, log retention and front-end caching; secrets loaded through Crypteia and Rails on Lambda through Lamby, both projects I contribute to upstream.</li>
       <li><strong>Seven apps on the App Store,</strong> designed, built and taken through review:
@@ -110,7 +110,7 @@
     <h3>Ruby and Rust: running Rails on AWS Lambda</h3>
     <ul>
       <li><a href="https://github.com/rails-lambda/lamby">Lamby</a> (625 stars): Rails on AWS Lambda. Added Rack 3 support, carried the gem from Rails 7.1 to 8.1 and onto Ruby 3.4 and Bundler 4, and made it exit cleanly on SIGTERM.</li>
-      <li><a href="https://github.com/rails-lambda/crypteia">Crypteia</a>: a Rust Lambda extension that preloads secure environment variables. Remediated GHSA-82j2-j2ch-gfr8 (a denial of service in rustls-webpki), upgraded the Rust toolchain and fixed the multi-architecture ARM releases.</li>
+      <li><a href="https://github.com/rails-lambda/crypteia">Crypteia</a>: a Rust Lambda extension that preloads secure environment variables. Patched GHSA-82j2-j2ch-gfr8 (a denial of service in rustls-webpki, a dependency), upgraded the Rust toolchain and fixed the multi-architecture ARM releases.</li>
       <li><a href="https://github.com/rails-lambda/lambdakiq">Lambdakiq</a> (197 stars): ActiveJob on SQS and Lambda. Modernized CI, added a release workflow and moved the gem to Ruby 3.4.</li>
       <li>jetpacker: added a Tailwind install task, upgraded RuboCop and repaired the test suite in the Ruby on Jets asset pipeline.</li>
     </ul>
@@ -118,7 +118,7 @@
     <ul>
       <li><a href="https://pub.dev/packages/authorize_net_plugin">authorize_net_plugin</a>: a Flutter plugin I wrote and maintain on pub.dev, wrapping the native Android and iOS Authorize.Net payment SDKs behind one Dart API. Twelve releases.</li>
       <li><a href="https://github.com/jeremiahlukus/flutter_template">flutter_template</a> (27 stars): a production Flutter starter with Riverpod, an authentication flow, structured logging and a test harness.</li>
-      <li>chewie (2,000 stars): removed a spurious iOS simulator warning from the community video player.</li>
+      <li>chewie: removed a spurious iOS simulator warning from the community video player.</li>
       <li>flutter_chord: added chorus-style passthrough and comment directives to this chord parser and renderer.</li>
     </ul>
     <h3>Tooling and AI agents</h3>
@@ -133,8 +133,8 @@
       <div><dt>Languages</dt><dd>Ruby, Dart, Swift, TypeScript, JavaScript, Python, Rust, SQL, Bash</dd></div>
       <div><dt>Frameworks</dt><dd>Rails, Flutter, React, Ruby on Jets, Hasura, Riverpod</dd></div>
       <div><dt>AWS</dt><dd>Lambda, Glue, RDS, ECS, Elastic Beanstalk, SQS, SSM Parameter Store, VPC, CloudWatch, S3, IAM</dd></div>
-      <div><dt>Infrastructure</dt><dd>Terraform, AWS CDK, AWS SAM, Docker, Snowflake, Firebase</dd></div>
-      <div><dt>CI/CD and operations</dt><dd>GitHub Actions, Jenkins, New Relic, Sentry, Lambda Insights, PostgreSQL, Redis, Elasticsearch</dd></div>
+      <div><dt>Infrastructure and data</dt><dd>Terraform, AWS CDK, AWS SAM, Docker, PostgreSQL, Redis, Elasticsearch, Snowflake, Firebase</dd></div>
+      <div><dt>CI/CD and operations</dt><dd>GitHub Actions, Jenkins, New Relic, Sentry, Lambda Insights</dd></div>
       <div><dt>AI tooling</dt><dd>Claude Code, agent skills and review pipelines, spec-driven development</dd></div>
     </dl>
 
@@ -144,6 +144,10 @@
       <p class="dates">May 2018</p>
     </div>
     <p class="updated">Last updated 25 December 2026.</p>
+    <ul class="links ends">
+      <li><a href="/Jeremiah-Parrack-Resume.pdf">Download as a PDF</a></li>
+      <li><a href="/">Back to the home page</a></li>
+    </ul>
   </div>
 </main>
 <footer class="site-footer">

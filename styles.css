@@ -67,7 +67,7 @@
   --target: 2.75rem;
   --portrait: 3.5rem;
   --portrait-large: 12rem;
-  --shot-single: 12rem;
+  --shot-single: 16rem;
   --measure-resume: 46rem;     /* the résumé: wider than prose, it is read in pieces */
 
   --radius: 2px;
@@ -186,9 +186,9 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
 .peek img { inline-size: 100%; border-radius: var(--radius-thumb); }
 .peek span { display: block; margin-block-start: var(--space-2); font-size: var(--text-small); line-height: var(--leading-snug); }
 
-/* The apps, on a raised band. One leads with three of its screens; the three
-   newer ones follow (the class is still "pair"): stacked on a phone, side by
-   side on a wide screen, each with its picture above its text. */
+/* The apps, on a raised band. One leads with three of its screens; four more
+   follow: stacked on a phone, two by two on a wider screen, each with its
+   picture, large enough to read, above its text and its links at the foot. */
 .apps { background: var(--surface-raised); }
 .apps h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-app); line-height: var(--leading-heading); letter-spacing: var(--tracking-display); color: var(--text); margin-block-end: var(--space-3); }
 .apps article { scroll-margin-top: var(--space-24); }
@@ -196,11 +196,13 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
 .lead-app { display: grid; gap: var(--space-8); }
 .lead-app .blurb { font-size: var(--text-lead); line-height: var(--leading-lead); max-inline-size: var(--measure-lead); }
 .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); inline-size: 100%; }
-.shots img, .pair img { inline-size: 100%; border-radius: var(--radius-image); }
-.pair { display: grid; gap: var(--space-16); margin-block-start: var(--section-pad); padding-block-start: var(--section-pad); border-block-start: var(--hairline) solid var(--border); }
-.pair article { display: grid; gap: var(--space-6); align-items: center; }
-.pair img { max-inline-size: var(--shot-single); }
-.pair .blurb { font-size: var(--text-lead); line-height: var(--leading-lead); max-inline-size: var(--measure-lead); }
+.shots img, .more-apps img { inline-size: 100%; border-radius: var(--radius-image); }
+.more-apps { display: grid; gap: var(--space-16); margin-block-start: var(--section-pad); padding-block-start: var(--section-pad); border-block-start: var(--hairline) solid var(--border); }
+.more-apps article { display: grid; grid-template-rows: auto 1fr; gap: var(--space-6); }
+.more-apps .app-text { display: flex; flex-direction: column; }
+.more-apps .links { margin-block-start: auto; padding-block-start: var(--space-2); }
+.more-apps img { max-inline-size: var(--shot-single); }
+.more-apps .blurb { font-size: var(--text-lead); line-height: var(--leading-lead); max-inline-size: var(--measure-lead); }
 .all-apps { margin-block-start: var(--space-12); }
 
 /* What I take on: straight after the work, where a client looks next */
@@ -278,6 +280,8 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
 .resume ul ul { margin-block-start: var(--space-2); list-style: circle; }
 .resume .skills { display: grid; gap: var(--space-3); margin: 0; }
 .resume .skills dt { color: var(--text); font-weight: var(--weight-strong); }
+.resume .ends { padding-inline-start: 0; list-style: none; }
+.resume .ends li + li { margin-block-start: 0; }
 .resume .updated { margin-block-start: var(--space-12); color: var(--text-quiet); font-size: var(--text-small); }
 
 @media (min-width: 30em) {
@@ -286,7 +290,7 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
 }
 
 @media (min-width: 40em) {
-  .pair article { grid-template-columns: minmax(0, var(--shot-single)) minmax(0, 1fr); column-gap: var(--space-12); }
+  .more-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-16); }
 }
 
 @media (min-width: 52em) {
@@ -304,8 +308,6 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
   .hero { padding-block-start: var(--space-16); }
   .hero .wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--space-16); }
   .peek { max-inline-size: none; }
-  .pair { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-12); }
-  .pair article { grid-template-columns: minmax(0, 1fr); align-content: start; }
 }
 
 @media (hover: hover) {
@@ -330,16 +332,16 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
 @media print {
   .site-header, .skip, .actions, .peek, .button, .site-footer nav { display: none; }
   body { display: block; }
-  .shots, .pair img { max-inline-size: var(--shots-max); }
+  .shots, .more-apps img { max-inline-size: var(--shots-max); }
   a { text-decoration-color: var(--text-quiet); }
   main a[href^="https"]::after { content: " (" attr(href) ")"; font-weight: 400; }
 
   /* The résumé is the PDF: compact, no addresses spelled out (the links work in a PDF). */
   .resume { padding-block: 0; font-size: var(--resume-size); line-height: var(--resume-leading); }
   .resume .wrap { max-inline-size: none; padding-inline: 0; }
-  .resume .back, .resume .get, .resume .updated { display: none; }
+  .resume .back, .resume .get, .resume .updated, .resume .ends { display: none; }
   .resume a[href^="https"]::after { content: none; }
-  .resume a { text-decoration: none; }
+  .resume a { text-decoration-color: var(--border); }
   .resume h1 { font-size: var(--resume-name); }
   .resume h2 { font-size: var(--resume-heading); margin-block: var(--resume-gap) var(--resume-gap-small); padding-block-end: var(--resume-gap-small); border-block-end: var(--hairline) solid var(--border); break-after: avoid; }
   .resume h3 { font-size: var(--resume-size); margin-block: var(--resume-gap) 0; break-after: avoid; }
@@ -359,4 +361,5 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
   .resume .skills > div { display: grid; grid-template-columns: var(--resume-side) minmax(0, 1fr); }
   body:has(.resume) .site-footer { display: none; }
 }
+/* By decision: a page margin cannot read a token. */
 @page { margin: 13mm 14mm; }
