@@ -84,7 +84,9 @@
 
 @media print {
   :root {
-    /* On paper: black on white, and every token that would vanish is re-valued. */
+    /* On paper: black on white, and every token that would vanish is re-valued.
+       The colour scheme goes light too, or the page's own margins print dark. */
+    color-scheme: light;
     --surface: #FFFFFF;
     --surface-raised: #FFFFFF;
     --border: #BBBBBB;
@@ -95,12 +97,12 @@
     --accent: #000000;
     --section-pad: 1.5rem;
     /* The résumé on paper: two pages of Letter or A4. */
-    --resume-size: 9pt;
-    --resume-leading: 1.34;
+    --resume-size: 9.4pt;
+    --resume-leading: 1.4;
     --resume-side: 9.5rem;
-    --resume-name: 22pt;
+    --resume-name: 24pt;
     --resume-heading: 12.5pt;
-    --resume-gap: 0.5rem;
+    --resume-gap: 0.6rem;
     --resume-gap-small: 0.15rem;
   }
 }
@@ -331,6 +333,7 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
 
 @media print {
   .site-header, .skip, .actions, .peek, .button, .site-footer nav { display: none; }
+  html, body { background: var(--surface); }
   body { display: block; }
   .shots, .more-apps img { max-inline-size: var(--shots-max); }
   a { text-decoration-color: var(--text-quiet); }
@@ -362,4 +365,4 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
   body:has(.resume) .site-footer { display: none; }
 }
 /* By decision: a page margin cannot read a token. */
-@page { margin: 13mm 14mm; }
+@page { margin: 14mm 15mm; }
