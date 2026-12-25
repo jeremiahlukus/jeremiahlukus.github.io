@@ -1,0 +1,64 @@
+{
+ "feeds-speeds": {
+  "version": "1.0.0",
+  "pictures": [
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d3/56/2e/d3562e8e-0db0-4ff3-de88-3523148f42a3/iphone-1.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7c/13/1a/7c131a03-f1be-07fa-4783-4a31e53db68b/iphone-2.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/43/05/cb/4305cb02-4cb7-6650-b754-c2c690ba7784/iphone-3.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e2/39/8b/e2398b58-05f0-2566-50cc-614b60d939bf/iphone-4.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/49/f2/dc/49f2dc7c-0e91-4d31-d848-cbab5f761926/iphone-5.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d4/9a/11/d49a1144-1e31-7a81-4da3-e82e74e612f8/iphone-6.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ad/7f/5e/ad7f5ebe-ba95-a368-e3c6-b2b88ae64eb9/iphone-7.png/320x480bb.jpg"
+  ]
+ },
+ "pipefitter": {
+  "version": "1.0.2",
+  "pictures": [
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/1c/aa/2c1caa70-4e16-db1b-ef9b-9d31fde00cd9/iphone-1.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/e5/8a/73e58a79-90db-17f2-97ee-84f4c4054ed5/iphone-2.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/a4/e2/73a4e23f-1a7f-91df-3898-ceefe2057fbb/iphone-3.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/06/97/bb/0697bb02-202e-2464-4651-d3c2369b5593/iphone-4.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/6e/1f/0d6e1ffd-32e8-8b25-ceee-d2612ef6686c/iphone-5.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/58/f9/13/58f91303-7882-e026-af9f-9528ad8e758c/iphone-6.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b4/08/0c/b4080c24-0aee-946f-97b5-3c753e23c254/iphone-7.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a6/23/4d/a6234d35-31c4-1e15-83f6-0d4d27c9dfd0/iphone-8.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/be/40/da/be40da59-b927-eb77-36de-f67e8b2d52bc/iphone-9.png/320x480bb.jpg"
+  ]
+ },
+ "crossword": {
+  "version": "1.0.2",
+  "pictures": [
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5e/df/23/5edf23f4-7f51-2c68-d8a6-c964b2d9ae84/iphone-1.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8e/02/06/8e02067f-c6c4-b5ea-8f00-7560c4a6c236/iphone-2.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ba/3e/c8/ba3ec824-8218-9528-6c59-0f12367d496c/iphone-3.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/54/a5/2a/54a52a02-1639-7861-41b7-3db61cf4b37c/iphone-4.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6b/ab/90/6bab9070-bbab-d9b6-0d64-93d702778900/iphone-5.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/cb/c7/04cbc7f7-3070-09e7-2b1e-149efdba6175/iphone-6.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/83/52/f9/8352f960-f6bd-ba8e-2307-62f179d84f4e/iphone-7.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f2/0e/88/f20e88ab-602f-1b56-1790-3254101609dc/iphone-8.png/320x480bb.jpg"
+  ]
+ },
+ "joyful-noise": {
+  "version": "3.1.0",
+  "pictures": [
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f9/b6/31/f9b631b7-ba1d-06cb-e4bf-fd445c388813/iphone-1.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/63/88/28/63882846-2d1c-906c-8e82-1eef454ebceb/iphone-2.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/eb/8d/5a/eb8d5a1b-c2d9-359a-d5b1-f31437e57330/iphone-3.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/41/06/ce/4106ce5c-8ec5-647d-9d52-cc3ed18d5bd0/iphone-6.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/36/e4/0c/36e40c5c-cc5a-27a4-ef93-3d17c313b30e/iphone-4.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/29/45/43/29454366-90f9-89f8-84b1-c0c9eb3b8cfa/iphone-5.png/320x480bb.jpg"
+  ]
+ },
+ "flowjitsu": {
+  "version": "1.15",
+  "pictures": [
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d9/75/37/d9753739-cd1b-81d7-0bee-2502b7437fa6/iphone-1.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b9/ad/68/b9ad68c7-092e-f96f-51d9-835ac9bca23e/iphone-2.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1a/aa/28/1aaa2870-6c63-1c67-1cd6-2f72baf41bbf/iphone-3.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/01/d9/ca/01d9ca44-8372-0e0b-a476-49371700068e/iphone-4.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/28/66/8e/28668e04-174d-333a-0faa-d9415526bac6/iphone-5.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/77/ea/71/77ea71ed-a248-2865-83ae-164f26453676/iphone-6.png/320x480bb.jpg",
+   "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/33/3b/b1/333bb109-0e84-b6ee-be18-06480978b47b/iphone-7.png/320x480bb.jpg"
+  ]
+ }
+}

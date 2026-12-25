@@ -26,6 +26,12 @@ the structured data, the count of apps in the sentence under the apps and in the
 and a new "Last updated" date. Only what is public and true goes on: a store link that
 answers, a number that was read that day.
 
+**The app pictures are the store's pictures.** Whenever an app's screenshots are changed
+in App Store Connect, the site changes too (owner, 25 Dec 2026): `tools/store-shots.py`
+fetches the live store pictures and rewrites `site/shots/`; `tools/store-shots.py --check`
+says which apps' store pictures have changed since (it reads Apple's public lookup, so only
+after the new version is live). FlowJitsu's three pictures are raw screens kept by hand.
+
 To change the content, edit `site/index.html`. To change the look, edit the tokens at the top
 of `site/styles.css`. To look at it: `cd site && python3 -m http.server 8000`.
 

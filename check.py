@@ -127,7 +127,7 @@ for theme, t in (("dark", dark), ("print", paper)):
 weight = {f.suffix or f.name: 0 for f in SITE.rglob("*") if f.is_file()}
 for f in SITE.rglob("*"):
     if f.is_file(): weight[f.suffix or f.name] += f.stat().st_size
-view = ("index.html", "styles.css", "fonts/InstrumentSerif-Regular.ttf", "fonts/IBMPlexSans-Regular.ttf", "fonts/IBMPlexSans-SemiBold.ttf", "jeremiah-parrack-small.webp", "shots/flowjitsu-peek.webp", "shots/pipefitter-peek.webp", "shots/crossword-peek.webp")
+view = ("index.html", "styles.css", "fonts/InstrumentSerif-Regular.ttf", "fonts/IBMPlexSans-Regular.ttf", "fonts/IBMPlexSans-SemiBold.ttf", "jeremiah-parrack-small.webp", "shots/flowjitsu-peek.webp", "shots/feeds-peek.webp", "shots/pipefitter-peek.webp")
 first_kb = sum((SITE / n).stat().st_size for n in view)
 print("contrast:"); print("\n".join(report))
 print(f"home page, first view: {first_kb / 1024:.0f} KB uncompressed in {len(view)} files (HTML, CSS, three fonts, the portrait, three thumbnails); scripts: one small inline block")
