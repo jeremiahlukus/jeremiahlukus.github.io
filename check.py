@@ -81,6 +81,14 @@ for loc in re.findall(r"<loc>https://jparrack.com(/[^<]*)</loc>", (SITE / "sitem
     if not (SITE / loc.lstrip("/") / "index.html").exists(): fail("sitemap.xml", f"lists a page that does not exist: {loc}")
 if "Sitemap:" not in (SITE / "robots.txt").read_text(): fail("robots.txt", "does not name the sitemap")
 
+# The résumé's PDF is printed from its page (tools/resume-pdf.sh), so it must be made again
+# whenever the page or the stylesheet changes; the page says when it was last updated.
+import hashlib
+made_from = (SITE.parent / "resume-pdf.sha").read_text().strip() if (SITE.parent / "resume-pdf.sha").exists() else ""
+now = hashlib.sha256((SITE / "resume" / "index.html").read_bytes() + (SITE / "styles.css").read_bytes()).hexdigest()
+if made_from != now: fail("Jeremiah-Parrack-Resume.pdf", "older than the résumé page or the stylesheet: run tools/resume-pdf.sh")
+if "Last updated" not in (SITE / "resume" / "index.html").read_text(): fail("resume/index.html", "does not say when it was last updated")
+
 css = (SITE / "styles.css").read_text()
 # Literal values are allowed in the token blocks (:root { ... }, also the one inside
 # @media print) and in @font-face; everywhere else every value is a var().

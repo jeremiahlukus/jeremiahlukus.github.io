@@ -12,6 +12,20 @@ Jeremiah Parrack's personal site. Plain HTML and CSS, no framework and no build 
 - `.github/workflows/main.yaml` runs the check on every push and publishes `site/` to GitHub
   Pages on a push to `master`.
 
+- `site/resume/index.html` is the résumé, and the only copy that is kept up to date (the
+  Google Docs are retired). `site/Jeremiah-Parrack-Resume.pdf` is that page printed:
+  `tools/resume-pdf.sh` makes it (two pages; the print styles are its layout), and the check
+  fails if the page or the stylesheet changed after the PDF was made.
+
+**Keeping it current.** When an app is released, or something worth showing is done (at
+work too), the home page and the résumé are updated in the same piece of work, without
+asking: the rule and its limits are in the fleet's `machines-claude/manager.md`. A new app
+gets its entry on the home page (a picture in `site/shots/`, 480 x 1043, when it joins the
+featured three; otherwise a row under "More of my own"), its `MobileApplication` block in
+the structured data, the count of apps in the sentence under the apps and in the résumé,
+and a new "Last updated" date. Only what is public and true goes on: a store link that
+answers, a number that was read that day.
+
 To change the content, edit `site/index.html`. To change the look, edit the tokens at the top
 of `site/styles.css`. To look at it: `cd site && python3 -m http.server 8000`.
 

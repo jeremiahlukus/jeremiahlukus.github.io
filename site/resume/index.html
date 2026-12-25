@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé: Jeremiah Parrack, lead software engineer (SRE, AWS, Flutter)</title>
+<meta name="description" content="The résumé of Jeremiah Parrack: lead software engineer in site reliability and platform work on AWS, Flutter developer with seven apps on the App Store, and open-source contributor.">
+<link rel="canonical" href="https://jparrack.com/resume/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14110E">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Résumé: Jeremiah Parrack, lead software engineer (SRE, AWS, Flutter)">
+<meta property="og:description" content="The résumé of Jeremiah Parrack: lead software engineer in site reliability and platform work on AWS, Flutter developer with seven apps on the App Store, and open-source contributor.">
+<meta property="og:url" content="https://jparrack.com/resume/">
+<meta property="og:image" content="https://jparrack.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/Icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">Jeremiah Parrack</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a class="hire" href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="reading resume">
+  <div class="wrap">
+    <a class="back" href="/">Back to the home page</a>
+    <header class="resume-head">
+      <h1>Jeremiah Parrack</h1>
+      <p class="role">Lead Software Engineer: site reliability and platform</p>
+      <ul class="facts">
+        <li>Atlanta, GA</li>
+        <li><a href="mailto:jeremiahlukus1@gmail.com">jeremiahlukus1@gmail.com</a></li>
+        <li><a href="https://jparrack.com/">jparrack.com</a></li>
+        <li><a href="https://github.com/jeremiahlukus/">github.com/jeremiahlukus</a></li>
+        <li><a href="https://www.linkedin.com/in/jeremiahlukus/">linkedin.com/in/jeremiahlukus</a></li>
+      </ul>
+      <p class="get"><a class="button" href="/Jeremiah-Parrack-Resume.pdf">Download as a PDF</a></p>
+    </header>
+
+    <h2>Summary</h2>
+    <p>Software engineer with more than a decade building and operating production systems on AWS. I work where application code meets the platform it runs on: shipping Rails, TypeScript and Flutter applications, then automating the infrastructure, pipelines and patching that keep them alive. I lead reliability and platform work across 311 repositories and 26 GitHub organizations at Cox Automotive, and contribute to the Ruby and Rust open source that runs Rails on AWS Lambda. Seven apps of my own are on the App Store, five of them released in December 2026.</p>
+
+    <h2>Experience</h2>
+
+    <div class="job">
+      <h3>Lead Software Engineer, SRE <span class="org">Manheim, Cox Automotive</span></h3>
+      <p class="dates">May 2018 to present</p>
+    </div>
+    <p class="about-job">The world's largest wholesale auto auction: 145 auction sites across North America, Europe, Asia and Australia.</p>
+    <ul>
+      <li><strong>Scale of ownership:</strong> more than 4,000 commits across 311 repositories in 26 GitHub organizations.</li>
+      <li><strong>Application security:</strong> led a security hardening pass on Manheim's mobile app and the API layer behind it: account-ownership checks on every route, each covered by a test; stricter session and sign-in handling; input validation on upstream calls; payload values, session ids and build secrets kept out of logs and app builds; and static analysis scanning added to the pipeline.</li>
+      <li><strong>Automated dependency patching:</strong> wrote Python tooling that scans a GitHub Enterprise organization for outdated AWS service versions (Elastic Beanstalk solution stacks, AWS Glue versions, Terraform releases), opens pull requests with the upgrade, flags severely outdated versions and posts to Slack on a schedule. For the mobile app and its API, weekly dependency updates arrive as one combined pull request per repository, checked against the OSV vulnerability database and smoke-tested on an iOS simulator and an Android emulator before a reviewer is asked.</li>
+      <li><strong>CI standardization:</strong> migrated more than 100 repositories onto shared GitHub Actions runners and upgraded reusable Terraform workflows across the organization, retiring per-team Jenkins pipelines.</li>
+      <li><strong>Data platform:</strong> built the Terraform and AWS Glue infrastructure behind DealShield's Assurance Protect Management System: ETL pipelines for fraud modeling, pending-reason analysis, problem-VIN detection and inventory, plus Snowflake production and lower environments.</li>
+      <li><strong>Seller Tools:</strong> Terraform for the Seller Dashboard and API gateway infrastructure, plus sale-history and disclosure services.</li>
+      <li><strong>Developer experience:</strong> wrote reusable pipeline templates for serverless apps, Angular modules and npm packages, cutting pipeline definitions from hundreds of lines to about twenty so teams could own their deploys.</li>
+      <li><strong>Observability:</strong> logging, custom metrics and dashboards that cut hours off production debugging; alerting and secrets management standardized on AWS Parameter Store across teams.</li>
+      <li><strong>Governance and enablement:</strong> onboarded workloads to the internal service catalog, wrote Production Readiness Review documentation, ran recurring talks on Terraform, deployment ownership and the release process, and mentored engineers out of the apprenticeship program.</li>
+    </ul>
+
+    <div class="job">
+      <h3>Founder, Lead Software Engineer <span class="org">Jeremiah Parrack LLC</span></h3>
+      <p class="dates">February 2021 to present</p>
+    </div>
+    <p class="about-job">Independent consultancy: client engineering, and my own apps, published as Night Shift Labs.</p>
+    <ul>
+      <li><strong>Acuity PPM (ongoing):</strong> full-stack and platform engineering on a project portfolio management SaaS: a Rails API with a React and TypeScript front end on AWS Lambda. More than 215 commits: serverless deploy automation, a dedicated production environment per client and short-lived review environments; Lambda access to Postgres on RDS inside a VPC, Hasura, and SQS dead-letter queues with job retry; New Relic, Sentry, Lambda Insights, log retention and front-end caching; secrets loaded through Crypteia and Rails on Lambda through Lamby, both projects I contribute to upstream.</li>
+      <li><strong>Seven apps on the App Store,</strong> designed, built and taken through review:
+        <ul>
+          <li><a href="https://apps.apple.com/us/app/flowjitsu/id6757253111">FlowJitsu</a>: a jiu-jitsu training journal with an offline-first local database and cloud sync. More than 1,000 users. Flutter and Firebase, on iOS and Android.</li>
+          <li><a href="https://apps.apple.com/us/app/joyful-noise-tabs/id6443610160">Joyful Noise Tabs</a>: a guitar tab and chord library for worship musicians, with more than 6,000 songs and more than 600 users. Flutter and Firebase.</li>
+          <li><a href="https://apps.apple.com/us/app/feeds-speeds-for-machinists/id6851300381">Feeds &amp; Speeds for Machinists</a>: a speeds and feeds calculator for machinists and CNC programmers, on iOS and the web. More than 1,500 automated tests.</li>
+          <li><a href="https://apps.apple.com/us/app/pipefitter-calc-cut-lengths/id6847393886">Pipefitter Calc</a>, <a href="https://apps.apple.com/us/app/signoff-punch-list/id6848191725">Signoff</a>, <a href="https://apps.apple.com/us/app/crossword-gift-maker/id6846846409">Crossword Gift Maker</a> and <a href="https://apps.apple.com/us/app/symptom-diary-pay-once/id6849660399">Symptom Diary</a>: four apps on one shared Flutter template: no account, everything on the device, free to try and one purchase to unlock.</li>
+        </ul>
+      </li>
+      <li><strong>Delivery:</strong> led a small delivery team, turned client requirements into scoped work, and built in-app purchases and subscriptions, release automation, and reusable logging and monitoring packages.</li>
+    </ul>
+
+    <div class="job">
+      <h3>Software Engineer <span class="org">Stord</span></h3>
+      <p class="dates">September 2017 to May 2018</p>
+    </div>
+    <p class="about-job">A seed-stage logistics startup where I was the only developer. Stord has since raised $777M and reached a $3B valuation.</p>
+    <ul>
+      <li><strong>Built the first production platform:</strong> the Ruby application and data model behind multi-warehouse inventory and product flow, so brands could see and move stock across every warehouse from one dashboard, including a ground-up redesign of the database underneath.</li>
+      <li><strong>Owned the integration layer:</strong> connected third-party warehouse management systems over SOAP and REST so inventory synced between Stord and partner warehouses, which made a network of independent operators work as one.</li>
+      <li><strong>Laid the engineering foundations:</strong> continuous integration, automated error alerting and Elasticsearch, and the testing, debugging, security and documentation practices the team grew on.</li>
+    </ul>
+
+    <h2>Open source</h2>
+    <h3>Ruby and Rust: running Rails on AWS Lambda</h3>
+    <ul>
+      <li><a href="https://github.com/rails-lambda/lamby">Lamby</a> (625 stars): Rails on AWS Lambda. Added Rack 3 support, carried the gem from Rails 7.1 to 8.1 and onto Ruby 3.4 and Bundler 4, and made it exit cleanly on SIGTERM.</li>
+      <li><a href="https://github.com/rails-lambda/crypteia">Crypteia</a>: a Rust Lambda extension that preloads secure environment variables. Remediated GHSA-82j2-j2ch-gfr8 (a denial of service in rustls-webpki), upgraded the Rust toolchain and fixed the multi-architecture ARM releases.</li>
+      <li><a href="https://github.com/rails-lambda/lambdakiq">Lambdakiq</a> (197 stars): ActiveJob on SQS and Lambda. Modernized CI, added a release workflow and moved the gem to Ruby 3.4.</li>
+      <li>jetpacker: added a Tailwind install task, upgraded RuboCop and repaired the test suite in the Ruby on Jets asset pipeline.</li>
+    </ul>
+    <h3>Flutter and Dart</h3>
+    <ul>
+      <li><a href="https://pub.dev/packages/authorize_net_plugin">authorize_net_plugin</a>: a Flutter plugin I wrote and maintain on pub.dev, wrapping the native Android and iOS Authorize.Net payment SDKs behind one Dart API. Twelve releases.</li>
+      <li><a href="https://github.com/jeremiahlukus/flutter_template">flutter_template</a> (27 stars): a production Flutter starter with Riverpod, an authentication flow, structured logging and a test harness.</li>
+      <li>chewie (2,000 stars): removed a spurious iOS simulator warning from the community video player.</li>
+      <li>flutter_chord: added chorus-style passthrough and comment directives to this chord parser and renderer.</li>
+    </ul>
+    <h3>Tooling and AI agents</h3>
+    <ul>
+      <li><strong>A fleet of AI coding agents</strong> (private): my own machines work as a team. One writes the briefs and reviews every result, the others build and test; tasks wait in a signed queue, a second machine re-runs each check, and no machine approves its own work. It released five apps to the App Store in December 2026.</li>
+      <li><a href="https://github.com/jeremiahlukus/speckit-skills">speckit-skills</a>: a spec-driven development plugin for Claude Code, with a checker that resolves every requirement to the test that proves it, across seven stack profiles.</li>
+      <li><a href="https://github.com/jeremiahlukus/doubleshot">DoubleShot</a>: a macOS menu bar app in Swift that tracks Claude Code spend and keeps the machine awake during a run. Signed with a Developer ID certificate, notarized by Apple and distributed as a DMG.</li>
+    </ul>
+
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>Ruby, Dart, Swift, TypeScript, JavaScript, Python, Rust, SQL, Bash</dd></div>
+      <div><dt>Frameworks</dt><dd>Rails, Flutter, React, Ruby on Jets, Hasura, Riverpod</dd></div>
+      <div><dt>AWS</dt><dd>Lambda, Glue, RDS, ECS, Elastic Beanstalk, SQS, SSM Parameter Store, VPC, CloudWatch, S3, IAM</dd></div>
+      <div><dt>Infrastructure</dt><dd>Terraform, AWS CDK, AWS SAM, Docker, Snowflake, Firebase</dd></div>
+      <div><dt>CI/CD and operations</dt><dd>GitHub Actions, Jenkins, New Relic, Sentry, Lambda Insights, PostgreSQL, Redis, Elasticsearch</dd></div>
+      <div><dt>AI tooling</dt><dd>Claude Code, agent skills and review pipelines, spec-driven development</dd></div>
+    </dl>
+
+    <h2>Education</h2>
+    <div class="job">
+      <h3>Georgia State University <span class="org">B.S. Computer Science, concentration in Computer Software Systems</span></h3>
+      <p class="dates">May 2018</p>
+    </div>
+    <p class="updated">Last updated 25 December 2026.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Jeremiah Parrack</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/resume/">Résumé</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
