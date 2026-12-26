@@ -101,7 +101,8 @@
     --resume-leading: 1.4;
     --resume-side: 9.5rem;
     --resume-name: 24pt;
-    --resume-heading: 12.5pt;
+    --resume-heading: 15pt;
+    --resume-gap-section: 1rem;
     --resume-gap: 0.6rem;
     --resume-gap-small: 0.15rem;
   }
@@ -245,6 +246,7 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); }
 .site-footer ul { display: flex; flex-wrap: wrap; column-gap: var(--space-6); }
 .site-footer a { display: inline-flex; align-items: center; min-block-size: var(--target); min-inline-size: var(--target); color: var(--text-muted); }
+.site-footer a[aria-current] { color: var(--text); font-weight: var(--weight-strong); text-decoration: none; }
 
 /* A reading page: the privacy policy, the 404 */
 .reading { padding-block: var(--space-16) var(--space-24); }
@@ -285,6 +287,11 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
 .resume .ends { padding-inline-start: 0; list-style: none; }
 .resume .ends li + li { margin-block-start: 0; }
 .resume .updated { margin-block-start: var(--space-12); color: var(--text-quiet); font-size: var(--text-small); }
+
+/* A long page on a phone: the way back stays on screen (wider screens keep the header). */
+@media (max-width: 51.99em) {
+  .reading .back { position: sticky; inset-block-start: 0; z-index: 1; display: flex; background: var(--surface); border-block-end: var(--hairline) solid var(--border); }
+}
 
 @media (min-width: 30em) {
   .site-nav li:not(:last-child) { display: block; }
@@ -335,9 +342,9 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
   .site-header, .skip, .actions, .peek, .button, .site-footer nav { display: none; }
   html, body { background: var(--surface); }
   body { display: block; }
-  .shots, .more-apps img { max-inline-size: var(--shots-max); }
+  .shots { max-inline-size: var(--shots-max); }
   a { text-decoration-color: var(--text-quiet); }
-  main a[href^="https"]::after { content: " (" attr(href) ")"; font-weight: 400; }
+  main a[href^="https"]::after { content: "\00a0(" attr(href) ")"; font-weight: 400; }
 
   /* The résumé is the PDF: compact, no addresses spelled out (the links work in a PDF). */
   .resume { padding-block: 0; font-size: var(--resume-size); line-height: var(--resume-leading); }
@@ -346,7 +353,7 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
   .resume a[href^="https"]::after { content: none; }
   .resume a { text-decoration-color: var(--border); }
   .resume h1 { font-size: var(--resume-name); }
-  .resume h2 { font-size: var(--resume-heading); margin-block: var(--resume-gap) var(--resume-gap-small); padding-block-end: var(--resume-gap-small); border-block-end: var(--hairline) solid var(--border); break-after: avoid; }
+  .resume h2 { font-size: var(--resume-heading); margin-block: var(--resume-gap-section) var(--resume-gap-small); padding-block-end: var(--resume-gap-small); border-block-end: var(--hairline) solid var(--border); break-after: avoid; }
   .resume h3 { font-size: var(--resume-size); margin-block: var(--resume-gap) 0; break-after: avoid; }
   .resume-head .role { font-size: var(--resume-size); margin-block-start: var(--resume-gap-small); }
   .resume .facts { margin-block-start: 0; column-gap: var(--space-4); }
@@ -359,10 +366,10 @@ section > .wrap > h2 { margin-block-end: var(--space-12); max-inline-size: var(-
   .resume ul { padding-inline-start: var(--space-4); }
   .resume li + li, .resume ul ul { margin-block-start: var(--resume-gap-small); }
   .resume p + ul { margin-block-start: var(--resume-gap-small); }
-  .resume li:not(:has(ul)) { break-inside: avoid; }
+  .resume li:not(:has(ul)), .resume li.keep { break-inside: avoid; }
   .resume .skills { gap: var(--resume-gap-small); }
   .resume .skills > div { display: grid; grid-template-columns: var(--resume-side) minmax(0, 1fr); }
   body:has(.resume) .site-footer { display: none; }
 }
 /* By decision: a page margin cannot read a token. */
-@page { margin: 14mm 15mm; }
+@page { margin: 11mm 15mm; }
