@@ -66,15 +66,13 @@
     </div>
     <p class="about-job">The world's largest wholesale auto auction: 145 auction sites across North America, Europe, Asia and Australia.</p>
     <ul>
-      <li><strong>Scale of ownership:</strong> more than 4,000 commits across 311 repositories in 26 GitHub organizations.</li>
-      <li><strong>Application security:</strong> led a security hardening pass on a customer-facing mobile app and its API: authorization tests on every route, session and sign-in handling, input validation, secret hygiene in logs and builds, and static analysis in CI.</li>
-      <li><strong>Automated dependency patching:</strong> wrote Python tooling that scans a GitHub Enterprise organization for outdated AWS service versions (Elastic Beanstalk solution stacks, AWS Glue versions, Terraform releases), opens pull requests with the upgrade, flags severely outdated versions and posts to Slack on a schedule. For the mobile app and its API, weekly dependency updates arrive as one combined pull request per repository, checked against the OSV vulnerability database and smoke-tested on an iOS simulator and an Android emulator before a reviewer is asked.</li>
       <li><strong>CI standardization:</strong> migrated more than 100 repositories onto shared GitHub Actions runners and upgraded reusable Terraform workflows across the organization, retiring per-team Jenkins pipelines.</li>
-      <li><strong>Data platform:</strong> built the Terraform and AWS Glue infrastructure behind DealShield's Assurance Protect Management System: ETL pipelines for fraud modeling, pending-reason analysis, problem-VIN detection and inventory, plus Snowflake production and lower environments.</li>
-      <li><strong>Seller Tools:</strong> Terraform for the Seller Dashboard and API gateway infrastructure, plus sale-history and disclosure services.</li>
-      <li><strong>Developer experience:</strong> wrote reusable pipeline templates for serverless apps, Angular modules and npm packages, cutting pipeline definitions from hundreds of lines to about twenty so teams could own their deploys.</li>
-      <li><strong>Observability:</strong> logging, custom metrics and dashboards that cut hours off production debugging; alerting and secrets management standardized on AWS Parameter Store across teams.</li>
-      <li><strong>Governance and enablement:</strong> onboarded workloads to the internal service catalog, wrote Production Readiness Review documentation, ran recurring talks on Terraform, deployment ownership and the release process, and mentored engineers coming from the apprenticeship program.</li>
+      <li><strong>Application security:</strong> led a security hardening pass on a customer-facing mobile app and its API: authorization tests on every route, session and sign-in handling, input validation, secret hygiene in logs and builds, and static analysis in CI.</li>
+      <li><strong>Automated dependency patching:</strong> wrote Python tooling that scans a GitHub Enterprise organization for outdated AWS service versions (Elastic Beanstalk solution stacks, AWS Glue versions, Terraform releases), opens pull requests with the upgrade and reports to Slack on a schedule. For the mobile app, weekly updates arrive as one pull request per repository, checked against the OSV vulnerability database and smoke-tested on a simulator before review.</li>
+      <li><strong>Data platform:</strong> built the Terraform and AWS Glue infrastructure behind DealShield's Assurance Protect Management System: ETL pipelines for fraud modeling, pending-reason analysis, problem-VIN detection and inventory, plus Snowflake environments; and the Terraform for the Seller Dashboard, its API gateway, and the sale-history and disclosure services.</li>
+      <li><strong>Developer experience:</strong> wrote reusable pipeline templates for serverless apps, Angular modules and npm packages, cutting pipeline definitions from hundreds of lines to about twenty so teams could own their deploys; standardized logging, metrics, dashboards and alerting, and secrets on AWS Parameter Store, across teams.</li>
+      <li><strong>Breadth:</strong> more than 4,000 commits across 311 repositories in 26 GitHub organizations.</li>
+      <li><strong>Governance and enablement:</strong> onboarded workloads to the internal service catalog, wrote Production Readiness Review documentation, ran recurring talks on Terraform and deployment ownership, and mentored engineers coming from the apprenticeship program.</li>
     </ul>
 
     <div class="job">
@@ -84,7 +82,8 @@
     <p class="about-job">Independent consultancy: client engineering, and my own apps, which also have a home at night-shift-labs.com.</p>
     <ul>
       <li><strong>Acuity PPM (ongoing):</strong> full-stack and platform engineering on a project portfolio management SaaS: a Rails API with a React and TypeScript front end on AWS Lambda. More than 215 commits: serverless deploy automation, a dedicated production environment per client and short-lived review environments; Lambda access to Postgres on RDS inside a VPC, Hasura, and SQS dead-letter queues with job retry; New Relic, Sentry, Lambda Insights, log retention and front-end caching; secrets loaded through Crypteia and Rails on Lambda through Lamby, both projects I contribute to upstream.</li>
-      <li><strong>Seven apps on the App Store,</strong> designed, built and taken through review:
+      <li><strong>Delivery:</strong> led a small delivery team, turned client requirements into scoped work, and built in-app purchases and subscriptions, release automation, and reusable logging and monitoring packages.</li>
+      <li class="keep"><strong>Seven apps on the App Store,</strong> designed, built and taken through review:
         <ul>
           <li><a href="https://apps.apple.com/us/app/flowjitsu/id6757253111">FlowJitsu</a>: a jiu-jitsu training journal with an offline-first local database and cloud sync. More than 1,000 users. Flutter and Firebase, on iOS and Android.</li>
           <li><a href="https://apps.apple.com/us/app/joyful-noise-tabs/id6443610160">Joyful Noise Tabs</a>: a guitar tab and chord library for worship musicians, with more than 6,000 songs and more than 600 users. Flutter and Firebase.</li>
@@ -92,7 +91,6 @@
           <li><a href="https://apps.apple.com/us/app/pipefitter-calc-cut-lengths/id6847393886">Pipefitter Calc</a>, <a href="https://apps.apple.com/us/app/signoff-punch-list/id6848191725">Signoff</a>, <a href="https://apps.apple.com/us/app/crossword-gift-maker/id6846846409">Crossword Gift Maker</a> and <a href="https://apps.apple.com/us/app/symptom-diary-pay-once/id6849660399">Symptom Diary</a>: four apps on one shared Flutter template: no account, everything on the device, free to try and one purchase to unlock.</li>
         </ul>
       </li>
-      <li><strong>Delivery:</strong> led a small delivery team, turned client requirements into scoped work, and built in-app purchases and subscriptions, release automation, and reusable logging and monitoring packages.</li>
     </ul>
 
     <div class="job">
@@ -159,7 +157,7 @@
         <li><a href="/#services">Services</a></li>
         <li><a href="/#about">About</a></li>
         <li><a href="/#contact">Contact</a></li>
-        <li><a href="/resume/">Résumé</a></li>
+        <li><a href="/resume/" aria-current="page">Résumé</a></li>
         <li><a href="/privacy/">Privacy policy</a></li>
       </ul>
     </nav>
